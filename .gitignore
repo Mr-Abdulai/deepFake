@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+**/node_modules/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Large Models
+*.onnx
+models/*.onnx
+models/buffalo_l/
+**/*.onnx
+
+# User Data
+backend/uploads/*
+backend/outputs/*
+!backend/uploads/.gitkeep
+!backend/outputs/.gitkeep
+
+# Environment variables
+.env
+
+# Build
+dist/
+**/dist/
+build/
+**/build/
+*.egg-info/

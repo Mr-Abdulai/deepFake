@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSwap - Premium Face Swap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="glass-container">
+        <header>
+            <h1>OptiSwap</h1>
+            <div class="status-badge" id="systemStatus">Checking System...</div>
+        </header>
+
+        <main>
+            <div class="mode-toggles">
+                <button class="mode-btn active" id="modeFile">📁 File Swap</button>
+                <button class="mode-btn" id="modeCamera">📷 Live Camera</button>
+            </div>
+
+            <div class="mode-toggles">
+                <button class="mode-btn active" id="modeFile">📁 File Swap</button>
+                <button class="mode-btn" id="modeCamera">📷 Live Camera</button>
+            </div>
+
+            <div class="upload-section">
+                <!-- Left Column: Source Face (Always Visible) -->
+                <div class="drop-zone" id="sourceDropZone">
+                    <div class="icon">👤</div>
+                    <h3>Source Face</h3>
+                    <p>Drop image here</p>
+                    <input type="file" id="sourceInput" accept="image/*" hidden>
+                    <img id="sourcePreview" class="preview-img" hidden>
+                </div>
+
+                <!-- Right Column: Dynamic Content -->
+                <div class="dynamic-column">
+
+                    <!-- File Mode: Target Upload -->
+                    <div class="drop-zone" id="targetDropZone">
+                        <div class="icon">🎬</div>
+                        <h3>Target Media</h3>
+                        <p>Drop video/image here</p>
+                        <input type="file" id="targetInput" accept="image/*,video/*" hidden>
+                        <video id="targetPreview" class="preview-img" controls hidden></video>
+                    </div>
+
+                    <!-- Camera Mode: Live Interface -->
+                    <div id="cameraSection" hidden style="height: 100%;">
+                        <div class="pip-card">
+                            <h3>Live Swap Result</h3>
+
+                            <!-- Main Result -->
+                            <div class="pip-main">
+                                <canvas id="swapCanvas"></canvas>
+                            </div>
+
+                            <!-- PiP Webcam -->
+                            <div class="pip-webcam">
+                                <video id="webcamVideo" autoplay playsinline muted></video>
+                                <span>You</span>
+                            </div>
+
+                            <!-- Controls Overlay -->
+                            <div class="pip-controls">
+                                <label><input type="checkbox" id="mirrorToggle" checked> Mirror</label>
+                            </div>
+
+                            <canvas id="captureCanvas" hidden></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-group">
+                    <label>Enhancement</label>
+                    <select id="enhancementModel">
+                        <option value="none">None (Fastest)</option>
+                        <option value="gfpgan">GFPGAN (Quality)</option>
+                    </select>
+                </div>
+                <button id="swapBtn" class="primary-btn" disabled>Start Swap ⚡</button>
+            </div>
+
+            <div class="output-section" id="outputSection" hidden>
+                <h2>Result</h2>
+                <div class="progress-bar-container" id="progressContainer" hidden>
+                    <div class="progress-bar" id="progressBar"></div>
+                    <span id="progressText">0%</span>
+                </div>
+                <div id="resultContainer"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
